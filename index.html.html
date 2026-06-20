@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Soyloo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI, sans-serif;
+        }
+
+        body {
+            background: #090b1a;
+            overflow: hidden;
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(white 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: move 40s linear infinite;
+            z-index: -1;
+            opacity: .6;
+        }
+
+        @keyframes move {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(100px);
+            }
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 900px;
+        }
+
+        .gift {
+            font-size: 120px;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px #fff;
+        }
+
+        .message {
+            font-size: 1.4rem;
+            line-height: 2;
+            min-height: 200px;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: float 6s linear forwards;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120px);
+                opacity: 0;
+            }
+        }
+
+        .final {
+            font-size: 5rem;
+            color: gold;
+            text-shadow: 0 0 40px gold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .btn {
+            margin-top: 30px;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .gif {
+            width: 250px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, .3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars"></div>
+
+    <div class="container">
+
+        <div id="start">
+
+            <img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+            <h1>🎁 A Special Gift For Soyloo</h1>
+
+            <div class="gift" onclick="openGift()">🎁</div>
+
+            <p>Дарж нээгээрэй ✨</p>
+
+        </div>
+
+        <div id="story" class="hidden">
+
+            <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+
+            <h1>🎂 Happy Birthday Soyloo</h1>
+
+            <div class="message" id="text"></div>
+
+            <button class="btn" onclick="finish()">
+                Continue ✨
+            </button>
+
+        </div>
+
+        <div id="final" class="hidden">
+
+            <img class="gif" src="https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif">
+
+            <div class="final">
+                🎉 HAPPY BIRTHDAY 🎉
+            </div>
+
+            <h2 style="margin-top:20px">
+                SOYLOO ❤️
+            </h2>
+
+            <p style="margin-top:20px;font-size:22px">
+                May all your dreams come true ✨
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const msg = `
+
+Өнөөдөр бол онцгой өдөр. 🎂
+
+Чиний инээмсэглэл үргэлж гэрэл гэгээ авчирдаг.
+
+Амьдралын чинь дараагийн бүлэг
+аз жаргал, амжилт,
+инээд хөөрөөр дүүрэн байх болтугай. ✨
+
+Төрсөн өдрийн мэнд хүргэе Soyloo ❤️
+
+`;
+
+        function openGift() {
+
+            document.getElementById("start").classList.add("hidden");
+            document.getElementById("story").classList.remove("hidden");
+
+            let i = 0;
+
+            function type() {
+                if (i < msg.length) {
+                    document.getElementById("text").innerHTML += msg.charAt(i);
+                    i++;
+                    setTimeout(type, 40);
+                }
+            }
+
+            type();
+
+        }
+
+        function finish() {
+
+            document.getElementById("story").classList.add("hidden");
+            document.getElementById("final").classList.remove("hidden");
+
+            for (let i = 0; i < 150; i++) {
+
+                let heart = document.createElement("div");
+
+                heart.className = "heart";
+
+                heart.innerHTML = Math.random() > 0.5 ? "❤️" : "✨";
+
+                heart.style.left = Math.random() * 100 + "vw";
+
+                heart.style.animationDuration =
+                    (Math.random() * 5 + 3) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
